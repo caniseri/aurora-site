@@ -1,478 +1,239 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AURORA — Free cruise price watchdog &amp; decision engine</title>
-<meta name="description" content="AURORA watches cruise prices for the exact sailing, cabin, and party you care about — and alerts you when a validated price crosses your target. Free, compliance-first, coming soon to iOS and Android.">
-<link rel="canonical" href="https://auroracruising.com/">
-<meta property="og:title" content="AURORA — Know the moment your cruise hits your price">
-<meta property="og:description" content="A free cruise price watchdog and personalized decision engine. Coming soon to the App Store and Google Play.">
-<meta property="og:url" content="https://auroracruising.com/">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://auroracruising.com/assets/icon.png">
-<meta name="twitter:card" content="summary">
-<link rel="icon" type="image/png" href="assets/icon.png">
-<link rel="apple-touch-icon" href="assets/icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AURORA | Personalized cruise planning and price watches</title>
+  <meta name="description" content="Plan trips around the cruise lines you love, compare routes and room totals, and set a target for each sailing. Preview AURORA on iPhone with sample fares.">
+  <link rel="canonical" href="https://auroracruising.com/">
+  <meta name="theme-color" content="#113c3c">
+  <meta property="og:title" content="AURORA | Find the right cruise. At the right price.">
+  <meta property="og:description" content="Save your Cruise Passport, plan multiple trips and compare sailings side by side. Explore the mobile beta with sample fares.">
+  <meta property="og:url" content="https://auroracruising.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://auroracruising.com/assets/caribbean.webp">
+  <meta property="og:image:alt" content="A ship sailing past a mountainous Caribbean island">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="stylesheet" href="assets/home.css">
+  <script src="assets/home.js" defer></script>
 </head>
-<body>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
-    <symbol id="i-apple" viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 12.54c-.03-2.55 2.08-3.77 2.17-3.83-1.18-1.73-3.02-1.97-3.68-2-1.56-.16-3.05.92-3.84.92-.8 0-2.02-.9-3.32-.87-1.7.03-3.28 1-4.16 2.53-1.78 3.08-.45 7.63 1.28 10.13.85 1.22 1.85 2.6 3.17 2.55 1.28-.05 1.76-.82 3.3-.82 1.55 0 1.98.82 3.32.8 1.38-.03 2.25-1.24 3.08-2.47.97-1.42 1.37-2.8 1.4-2.87-.03-.01-2.68-1.03-2.72-4.07zM14.5 4.8c.7-.85 1.18-2.04 1.05-3.22-1.01.04-2.24.68-2.97 1.52-.65.75-1.22 1.96-1.07 3.11 1.13.09 2.29-.57 2.99-1.41z"/></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 2.32c-.36.2-.6.6-.6 1.08v17.2c0 .48.24.88.6 1.08l9.67-9.68L3.6 2.32zm11.1 8.25L5.6 1.5l11.53 6.62-2.43 2.45zm2.43 2.86 2.94-1.69c.83-.47.83-1.61 0-2.08l-2.94-1.7-2.7 2.74 2.7 2.73zm-11.53 9.07 9.1-9.07 2.43 2.45L5.6 22.5z"/></symbol>
-    <symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2 6.3-6.4 2.1 2-6.3z"/></symbol>
-    <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M6 15.5c.5-1 1.5-1.5 2-1.5s1.5.5 2 1.5"/><path d="M14 9h4M14 13h4"/></symbol>
-    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z"/></symbol>
-    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
-    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
-    <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
-    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M5.6 18.4l2.2-2.2M16.2 7.8l2.2-2.2"/><circle cx="12" cy="12" r="3.4"/></symbol>
-    <symbol id="i-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M12 19h4.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H12"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
-    <symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1ZM2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1ZM7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol>
-  </defs>
-</svg>
-
-<nav class="nav">
-  <div class="container nav-inner">
-    <a class="brand" href="#top"><img src="assets/icon.png" alt="AURORA app icon">AURORA</a>
-    <div class="nav-links">
-      <a href="#how">How it works</a>
-      <a href="#features">Features</a>
-      <a href="#inside">Inside the app</a>
-      <a href="#faq">FAQ</a>
-      <a class="nav-cta" href="mailto:support@auroracruising.com?subject=Notify%20me%20when%20AURORA%20launches">Get notified</a>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap nav">
+      <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="40" height="40">AURORA</a>
+      <nav aria-label="Main" id="navigation">
+        <a href="#how">How it works</a>
+        <a href="#inside">Inside the app</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="button notify" href="#launch"><svg aria-hidden="true"><use href="assets/icons.svg#bell"/></svg> Get notified</a>
+      <button class="icon menu" hidden aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg aria-hidden="true"><use href="assets/icons.svg#menu"/></svg><svg aria-hidden="true"><use href="assets/icons.svg#x"/></svg></button>
     </div>
-  </div>
-</nav>
-
-<header class="hero" id="top">
-  <svg class="hero-aurora" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="ha" x1="0" y1="0" x2="1440" y2="300" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#3bea9c"/><stop offset=".55" stop-color="#91eadf"/><stop offset="1" stop-color="#b7a7ff"/>
-      </linearGradient>
-    </defs>
-    <path d="M-80 220c260-140 500-165 700-90 170 65 350 40 550-80 115-70 235-95 350-75" fill="none" stroke="url(#ha)" stroke-width="60" stroke-linecap="round" opacity="0.14"/>
-    <path d="M-60 330c250-190 470-225 680-120 170 85 355 50 550-110 85-66 155-96 220-92" fill="none" stroke="url(#ha)" stroke-width="26" stroke-linecap="round" opacity="0.32"/>
-    <path d="M60 430c215-135 415-150 600-50 145 75 305 55 480-60" fill="none" stroke="#a0f3e8" stroke-width="12" stroke-linecap="round" opacity="0.16"/>
-  </svg>
-  <div class="container hero-inner">
-    <div class="hero-copy">
-      <span class="eyebrow">Free cruise price watchdog</span>
-      <h1>Know the moment your cruise <span class="accent">hits your price.</span></h1>
-      <p class="hero-sub">AURORA watches the exact sailing, cabin, and party you care about — then alerts you when a validated total price crosses your target. Build a Cruise Passport once, and every recommendation gets smarter.</p>
-      <div class="hero-ctas">
-        <div class="store-badges">
-          <span class="store-badge" title="Coming soon to the App Store">
-            <svg><use href="#i-apple"/></svg>
-            <span><span class="sb-over">Coming soon</span><br><span class="sb-name">App Store</span></span>
-          </span>
-          <span class="store-badge" title="Coming soon to Google Play">
-            <svg><use href="#i-play"/></svg>
-            <span><span class="sb-over">Coming soon</span><br><span class="sb-name">Google Play</span></span>
-          </span>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="intro">
+      <picture>
+        <source media="(max-width: 760px)" srcset="assets/caribbean-portrait.webp">
+        <img src="assets/caribbean.webp" width="1921" height="819" alt="" fetchpriority="high">
+      </picture>
+      <div class="wrap">
+        <div class="hero-copy">
+          <h1 id="intro">Find the right cruise.<br><em>At the right price.</em></h1>
+          <p>Compare itineraries, find new ports and set a price target for the sailings you love.</p>
+          <div class="actions">
+            <a class="button mint notify" href="#launch">Notify me at launch <svg aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></a>
+            <a class="tour-link" href="#inside">Explore the app <svg aria-hidden="true"><use href="assets/icons.svg#arrow-down"/></svg></a>
+          </div>
+          <p class="availability">Coming to iOS and Android. Free to use.</p>
         </div>
-        <div>
-          <a class="btn btn-light" href="mailto:support@auroracruising.com?subject=Notify%20me%20when%20AURORA%20launches">Get notified at launch</a>
+      </div>
+    </section>
+    <section id="how" aria-label="How it works">
+      <div class="wrap pillars" id="features">
+        <a href="#passport" data-screen="passport">
+          <svg aria-hidden="true"><use href="assets/icons.svg#book-user"/></svg>
+          <h2>Cruise Passport <svg aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></h2>
+          <p>Save your favorite cruise lines, ports you’ve visited and stops you’d rather skip.</p>
+        </a>
+        <a href="#trip" data-screen="trip">
+          <svg aria-hidden="true"><use href="assets/icons.svg#calendar-days"/></svg>
+          <h2>Trip Preferences <svg aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></h2>
+          <p>Set dates, ports, guests and a budget for each trip. Keep several plans in play.</p>
+        </a>
+        <a href="#watch" data-screen="watch">
+          <svg aria-hidden="true"><use href="assets/icons.svg#bell"/></svg>
+          <h2>Sailing Watches <svg aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></h2>
+          <p>Pick a sailing and cabin, then set the total price you’d pay for everyone in the room.</p>
+        </a>
+      </div>
+    </section>
+    <section id="inside" aria-labelledby="tour-title">
+      <div class="wrap tour">
+        <div class="tour-heading">
+          <p class="label">Inside the app</p>
+          <h2 id="tour-title">One winter escape,<br>from idea to shortlist.</h2>
+          <p class="sample">iPhone beta preview with sample fares and itineraries.</p>
         </div>
-        <p class="hero-note">Free to use · No card required · iOS &amp; Android</p>
-      </div>
-    </div>
-    <div class="hero-phone">
-      <div class="phone"><div class="screen">
-        <div class="p-notch"></div>
-        <div class="p-status"><span>9:41</span><span>●●●</span></div>
-        <div class="p-header">
-          <div class="p-title">Matches</div>
-          <div class="p-sub">Ranked by your Passport and price target</div>
+        <div class="slides" aria-live="polite" aria-atomic="true">
+          <figure id="passport">
+            <a class="screen" href="assets/ios-passport.webp" aria-label="Enlarge Cruise Passport screenshot">
+              <img src="assets/ios-passport.webp" width="1179" height="2556" loading="lazy" alt="Passport map showing five visited ports, two favorites and Nassau on the skip list.">
+              <span><svg aria-hidden="true"><use href="assets/icons.svg#expand"/></svg></span>
+            </a>
+            <figcaption>
+              <p class="label">Cruise Passport</p>
+              <h3>Keep the places you’d revisit.</h3>
+              <p>Five ports visited, two favorites, one to skip. Mark the stops you’d happily repeat and the cruise lines you prefer. Your Passport carries over to every trip.</p>
+            </figcaption>
+          </figure>
+          <figure id="trip">
+            <a class="screen" href="assets/ios-trip.webp" aria-label="Enlarge Trip Preferences screenshot">
+              <img src="assets/ios-trip.webp" width="1179" height="2556" loading="lazy" alt="Winter escape and Summer getaway saved separately, with a balcony for three and a flexible $6,500 budget for winter.">
+              <span><svg aria-hidden="true"><use href="assets/icons.svg#expand"/></svg></span>
+            </a>
+            <figcaption>
+              <p class="label">Trip Preferences</p>
+              <h3>Plan more than one getaway.</h3>
+              <p>A winter cruise with the kids and a summer trip for two can have different dates, cabins and budgets. Switch between trips without starting over.</p>
+            </figcaption>
+          </figure>
+          <figure id="matches">
+            <a class="screen" href="assets/ios-matches.webp" aria-label="Enlarge Cruise matches screenshot">
+              <img src="assets/ios-matches.webp" width="1179" height="2556" loading="lazy" alt="Winter escape with 16 matches, four ranking choices and a map of a Southern Caribbean sailing.">
+              <span><svg aria-hidden="true"><use href="assets/icons.svg#expand"/></svg></span>
+            </a>
+            <figcaption>
+              <p class="label">Cruise matches</p>
+              <h3>Decide what matters most.</h3>
+              <p>Start with your favorite lines, look for new ports or put the lowest room total first. See how your shortlist changes with your priorities.</p>
+            </figcaption>
+          </figure>
+          <figure id="match">
+            <a class="screen" href="assets/ios-match.webp" aria-label="Enlarge Sailing details screenshot">
+              <img src="assets/ios-match.webp" width="1179" height="2556" loading="lazy" alt="Celebrity Apex matches the wish list with Aruba, Curacao and St. Lucia. Its sample room total is $6,220.">
+              <span><svg aria-hidden="true"><use href="assets/icons.svg#expand"/></svg></span>
+            </a>
+            <figcaption>
+              <p class="label">Sailing details</p>
+              <h3>See why a cruise fits.</h3>
+              <p>This sailing visits all three wish list ports, skips repeats and comes in $280 below the trip budget. See the dates, room and guests behind that total.</p>
+            </figcaption>
+          </figure>
+          <figure id="compare">
+            <a class="screen" href="assets/ios-compare.webp" aria-label="Enlarge Side-by-side comparison screenshot">
+              <img src="assets/ios-compare.webp" width="1179" height="2556" loading="lazy" alt="Two seven-night sailings with route maps and sample room totals of $6,220 and $5,220 including required taxes and fees.">
+              <span><svg aria-hidden="true"><use href="assets/icons.svg#expand"/></svg></span>
+            </a>
+            <figcaption>
+              <p class="label">Side-by-side comparison</p>
+              <h3>What does the extra $1,000 buy?</h3>
+              <p>Both sailings visit St. Kitts. Compare the other stops, dates and room totals side by side to decide whether the route is worth the difference.</p>
+            </figcaption>
+          </figure>
+          <figure id="watch">
+            <a class="screen" href="assets/ios-watch.webp" aria-label="Enlarge Sailing Watches screenshot">
+              <img src="assets/ios-watch.webp" width="1179" height="2556" loading="lazy" alt="Demo watch for two adults and a child in a veranda cabin, showing a room total $320 above the watch target.">
+              <span><svg aria-hidden="true"><use href="assets/icons.svg#expand"/></svg></span>
+            </a>
+            <figcaption>
+              <p class="label">Sailing Watches</p>
+              <h3>Set a target for one sailing.</h3>
+              <p>Your trip budget is $6,500, but you’d book this cabin at $5,900. Keep that target separate and see how far the sample fare is from it.</p>
+            </figcaption>
+          </figure>
         </div>
-        <div class="p-seg"><span class="on">All</span><span>Serious</span><span>Ready</span></div>
-        <div class="p-body">
-          <span class="p-demo-tag">Demo data — not live fares</span>
-          <div class="p-card">
-            <div class="p-row">
-              <div>
-                <div class="p-line-name">Trusted line · Newer ship</div>
-                <div class="p-ship">Aurora Star</div>
-                <div class="p-meta">7-nt Eastern Caribbean · Dec 24 · Veranda · 2 adults, 1 child</div>
-              </div>
-              <div class="p-fit">92<small>FIT</small></div>
-            </div>
-            <div class="p-price-row">
-              <span class="p-price">$5,745</span>
-              <span class="p-target">total · target $5,800</span>
-              <span class="p-chip good" style="margin-left:auto">Ready</span>
-            </div>
-          </div>
-          <div class="p-card">
-            <div class="p-row">
-              <div>
-                <div class="p-line-name">Premium · Adult-focused</div>
-                <div class="p-ship">Meridian Isle</div>
-                <div class="p-meta">8-nt Southern Caribbean · Feb 13 · Balcony · 2 adults</div>
-              </div>
-              <div class="p-fit">87<small>FIT</small></div>
-            </div>
-            <div class="p-price-row">
-              <span class="p-price">$6,120</span>
-              <span class="p-target">total · target $6,000</span>
-              <span class="p-chip watch" style="margin-left:auto">Watching</span>
-            </div>
-          </div>
-          <div class="p-card">
-            <div class="p-row">
-              <div>
-                <div class="p-line-name">Family · Newer ship</div>
-                <div class="p-ship">Coral Horizon</div>
-                <div class="p-meta">7-nt Western Caribbean · Feb 20 · Balcony</div>
-              </div>
-              <div class="p-fit">81<small>FIT</small></div>
-            </div>
-          </div>
+        <div class="controls" hidden>
+          <button type="button" class="icon prev" aria-label="Previous screen"><svg aria-hidden="true"><use href="assets/icons.svg#arrow-left"/></svg></button>
+          <span class="position"></span>
+          <button type="button" class="icon next" aria-label="Next screen"><svg aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></button>
         </div>
-        <div class="p-tabbar">
-          <span class="p-tab on"><svg><use href="#i-compass"/></svg>Matches</span>
-          <span class="p-tab"><svg><use href="#i-card"/></svg>Passport</span>
-          <span class="p-tab"><svg><use href="#i-heart"/></svg>Watches</span>
-          <span class="p-tab"><svg><use href="#i-bell"/></svg>Activity</span>
-          <span class="p-tab"><svg><use href="#i-user"/></svg>Account</span>
-        </div>
-      </div></div>
-    </div>
-  </div>
-</header>
-
-<div class="trust">
-  <div class="container trust-inner">
-    <span><svg><use href="#i-check"/></svg>Free to use</span>
-    <span><svg><use href="#i-check"/></svg>No card required</span>
-    <span><svg><use href="#i-check"/></svg>Supported sources only</span>
-    <span><svg><use href="#i-check"/></svg>Alerts you can trust</span>
-    <span><svg><use href="#i-check"/></svg>Your data stays yours</span>
-  </div>
-</div>
-
-<section class="section" id="how">
-  <div class="container center">
-    <span class="eyebrow">How it works</span>
-    <h2>Three steps to a smarter booking</h2>
-    <p class="section-lead">Start with your taste, or start with a sailing you already found — both paths lead to the same place: the cruise you'd actually book, at the price you'd actually pay.</p>
-    <div class="steps" style="text-align:left">
-      <div class="step">
-        <div class="step-num">1</div>
-        <h3>Build your Cruise Passport</h3>
-        <p>Save the lines you trust, ports you've visited, favorites you'd repeat, and what matters most — price, route, or ship. It takes minutes and works for every future search.</p>
       </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <h3>Watch a sailing</h3>
-        <p>Track a specific sailing from a supported cruise source, or let your Passport surface better-fit alternatives. AURORA confirms the ship, date, cabin, party, and baseline price with you before the watch goes live.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <h3>Get a validated alert</h3>
-        <p>When a high-confidence observed price crosses your target, you'll know — in the app, by email if you want it, or by push if you opt in. No noise, no guesswork.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section alt" id="features">
-  <div class="container">
-    <span class="eyebrow">Features</span>
-    <h2>More than a price alert</h2>
-    <p class="section-lead">AURORA is a decision engine: it ranks sailings the way experienced cruisers actually choose — total cash price against target, routes worth taking, and ships you'd sail again.</p>
-    <div class="features">
-      <div class="feature">
-        <div class="f-icon"><svg><use href="#i-card"/></svg></div>
-        <h3>Cruise Passport</h3>
-        <p>Your cruise taste, saved once and reused everywhere. Visited ports, favorite repeats, trusted lines, cabin and party defaults — no points, badges, or gimmicks.</p>
-      </div>
-      <div class="feature">
-        <div class="f-icon"><svg><use href="#i-route"/></svg></div>
-        <h3>Itinerary Fit matches</h3>
-        <p>Every sailing gets a fit score built from price versus your target, route novelty, port overlap, trusted-line fit, and ship quality — with clear reasons, not black-box magic.</p>
-      </div>
-      <div class="feature">
-        <div class="f-icon"><svg><use href="#i-target"/></svg></div>
-        <h3>Precise price watches</h3>
-        <p>Watches track the exact configuration you'd book: sailing date, cabin type, party size, and total price including taxes and fees — not a teaser fare for a different room.</p>
-      </div>
-      <div class="feature">
-        <div class="f-icon"><svg><use href="#i-spark"/></svg></div>
-        <h3>Deal confidence</h3>
-        <p>Each observation carries its evidence: source, time observed, price basis, and a confidence level. Alerts fire only on validated, high-confidence prices.</p>
-      </div>
-      <div class="feature">
-        <div class="f-icon"><svg><use href="#i-bell"/></svg></div>
-        <h3>Alerts on your terms</h3>
-        <p>In-app activity is the permanent record. Email is per-watch and optional. Push is opt-in, asked only when it's relevant — and lock-screen copy never leaks your prices.</p>
-      </div>
-      <div class="feature">
-        <div class="f-icon"><svg><use href="#i-lock"/></svg></div>
-        <h3>Private by design</h3>
-        <p>Your individual data is never sold. Analytics are opt-in and coarse. You can export everything or delete your account from inside the app, anytime.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="inside">
-  <div class="container center">
-    <span class="eyebrow">Inside the app</span>
-    <h2>A calm app for a big decision</h2>
-    <p class="section-lead">One decision per screen, honest labels on every number, and a permanent record of everything AURORA did on your behalf.</p>
-    <div class="shots">
-      <figure class="shot">
-        <div class="phone"><div class="screen">
-          <div class="p-notch"></div>
-          <div class="p-status"><span>9:41</span><span>●●●</span></div>
-          <div class="p-header">
-            <div class="p-title">Passport</div>
-            <div class="p-sub">Your cruise taste, reusable</div>
-          </div>
-          <div class="p-body">
-            <div class="p-card">
-              <div class="p-line-name">Visited ports</div>
-              <div class="p-stamp-grid">
-                <span class="p-stamp fav">St. Thomas ×3</span>
-                <span class="p-stamp">Cozumel ×2</span>
-                <span class="p-stamp">Aruba</span>
-                <span class="p-stamp">San Juan</span>
-                <span class="p-stamp">Grand Turk</span>
-                <span class="p-stamp fav">Wish: Bonaire</span>
-              </div>
-            </div>
-            <div class="p-card">
-              <div class="p-line-name">What matters most</div>
-              <div class="p-slider">
-                <div class="p-sl-label"><span>Price vs target</span><span>High</span></div>
-                <div class="p-sl-track"><div class="p-sl-fill" style="width:90%"></div></div>
-              </div>
-              <div class="p-slider">
-                <div class="p-sl-label"><span>Route novelty</span><span>Medium</span></div>
-                <div class="p-sl-track"><div class="p-sl-fill" style="width:64%"></div></div>
-              </div>
-              <div class="p-slider">
-                <div class="p-sl-label"><span>Ship quality</span><span>Medium</span></div>
-                <div class="p-sl-track"><div class="p-sl-fill" style="width:55%"></div></div>
-              </div>
-            </div>
-            <div class="p-card">
-              <div class="p-line-name">Cabin &amp; party defaults</div>
-              <div class="p-meta" style="margin-top:5px">Veranda · 2 adults, 1 child · Homeport Fort Lauderdale</div>
-            </div>
-          </div>
-          <div class="p-tabbar">
-            <span class="p-tab"><svg><use href="#i-compass"/></svg>Matches</span>
-            <span class="p-tab on"><svg><use href="#i-card"/></svg>Passport</span>
-            <span class="p-tab"><svg><use href="#i-heart"/></svg>Watches</span>
-            <span class="p-tab"><svg><use href="#i-bell"/></svg>Activity</span>
-            <span class="p-tab"><svg><use href="#i-user"/></svg>Account</span>
-          </div>
-        </div></div>
-        <figcaption><strong>A Passport, not a profile</strong><span>Ports you've seen, lines you trust, and what you want more of — captured as you go, never as homework.</span></figcaption>
-      </figure>
-
-      <figure class="shot">
-        <div class="phone"><div class="screen">
-          <div class="p-notch"></div>
-          <div class="p-status"><span>9:41</span><span>●●●</span></div>
-          <div class="p-header">
-            <div class="p-title">Watch</div>
-            <div class="p-sub">Aurora Star · Eastern Caribbean</div>
-          </div>
-          <div class="p-body">
-            <div class="p-card">
-              <div class="p-row">
-                <div>
-                  <div class="p-line-name">Total price · incl. taxes &amp; fees</div>
-                  <div class="p-ship" style="font-size:19px">$5,745</div>
-                </div>
-                <span class="p-chip good">Target hit</span>
-              </div>
-              <svg viewBox="0 0 240 64" style="width:100%;margin-top:8px" aria-hidden="true">
-                <line x1="0" y1="38" x2="240" y2="38" stroke="#AED7C8" stroke-width="1.5" stroke-dasharray="4 4"/>
-                <path d="M0 14 L40 16 L80 12 L120 22 L160 20 L200 30 L240 46" fill="none" stroke="#236A60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="240" cy="46" r="4" fill="#39D98F"/>
-                <text x="4" y="34" font-size="8" fill="#637A76" font-family="Inter, sans-serif">target $5,800</text>
-              </svg>
-            </div>
-            <div class="p-card">
-              <div class="p-line-name" style="margin-bottom:4px">Evidence</div>
-              <div class="p-evi"><span class="k">Source</span><span class="v">Approved demo source</span></div>
-              <div class="p-evi"><span class="k">Observed</span><span class="v">Today, 7:12 AM</span></div>
-              <div class="p-evi"><span class="k">Cabin · Party</span><span class="v">Veranda · 2 adults, 1 child</span></div>
-              <div class="p-evi"><span class="k">Confidence</span><span class="v">High</span></div>
-            </div>
-            <div class="p-card">
-              <div class="p-row">
-                <div class="p-line-name">Alert channels</div>
-                <span class="p-chip watch">Email on</span>
-              </div>
-              <div class="p-meta" style="margin-top:4px">In-app always · push off for this device</div>
-            </div>
-          </div>
-          <div class="p-tabbar">
-            <span class="p-tab"><svg><use href="#i-compass"/></svg>Matches</span>
-            <span class="p-tab"><svg><use href="#i-card"/></svg>Passport</span>
-            <span class="p-tab on"><svg><use href="#i-heart"/></svg>Watches</span>
-            <span class="p-tab"><svg><use href="#i-bell"/></svg>Activity</span>
-            <span class="p-tab"><svg><use href="#i-user"/></svg>Account</span>
-          </div>
-        </div></div>
-        <figcaption><strong>Watches with receipts</strong><span>Every price carries its source, observation time, price basis, and confidence — so an alert means something.</span></figcaption>
-      </figure>
-
-      <figure class="shot">
-        <div class="phone"><div class="screen">
-          <div class="p-notch"></div>
-          <div class="p-status"><span>9:41</span><span>●●●</span></div>
-          <div class="p-header">
-            <div class="p-title">Activity</div>
-            <div class="p-sub">Your permanent record</div>
-          </div>
-          <div class="p-body">
-            <div class="p-card p-act">
-              <span class="dot"></span>
-              <p><strong>Target hit.</strong> Aurora Star fell to $5,745 — under your $5,800 target. Email sent.<br><time>Today, 7:12 AM</time></p>
-            </div>
-            <div class="p-card p-act">
-              <span class="dot info"></span>
-              <p><strong>Price moved.</strong> Aurora Star: $6,180 → $5,990 total.<br><time>Tue, 6:04 AM</time></p>
-            </div>
-            <div class="p-card p-act">
-              <span class="dot info"></span>
-              <p><strong>Baseline confirmed.</strong> You approved $6,420 total for Veranda · 2 adults, 1 child.<br><time>Jul 2</time></p>
-            </div>
-            <div class="p-card p-act">
-              <span class="dot faded"></span>
-              <p><strong>Watch created</strong> from a supported source link.<br><time>Jul 2</time></p>
-            </div>
-            <div class="p-card p-act">
-              <span class="dot faded"></span>
-              <p><strong>Passport updated.</strong> Added St. Thomas ×3 and trusted line.<br><time>Jun 28</time></p>
-            </div>
-          </div>
-          <div class="p-tabbar">
-            <span class="p-tab"><svg><use href="#i-compass"/></svg>Matches</span>
-            <span class="p-tab"><svg><use href="#i-card"/></svg>Passport</span>
-            <span class="p-tab"><svg><use href="#i-heart"/></svg>Watches</span>
-            <span class="p-tab on"><svg><use href="#i-bell"/></svg>Activity</span>
-            <span class="p-tab"><svg><use href="#i-user"/></svg>Account</span>
-          </div>
-        </div></div>
-        <figcaption><strong>Nothing happens silently</strong><span>Every alert, price move, and change lives in one permanent in-app record you can always check.</span></figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="honest">
+    </section>
+    <section class="wrap questions" id="faq" aria-labelledby="faq-title">
       <div>
-        <span class="eyebrow">Built honest</span>
-        <h2>Compliance-first, on purpose</h2>
-        <p>Most price trackers scrape whatever loads and hope for the best. AURORA only watches approved cruise sources through policy-checked adapters — so the data is dependable and the service is built to last.</p>
-      </div>
-      <ul>
-        <li><svg><use href="#i-shield"/></svg>Only supported sources, each with explicit rules for what may be read and how often.</li>
-        <li><svg><use href="#i-check"/></svg>You confirm the extracted itinerary, cabin, party, and baseline price before a watch goes live.</li>
-        <li><svg><use href="#i-scale"/></svg>If you book through an AURORA link we may earn a commission — disclosed right next to the link, never changing your price or your ranking. <a href="affiliate-disclosure.html" style="color:var(--aurora-bright)">Read the disclosure</a>.</li>
-        <li><svg><use href="#i-lock"/></svg>Partners never see your identity, targets, or tracker URLs — only aggregated, privacy-protected demand, and only with your consent.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="section alt" id="faq">
-  <div class="container center">
-    <span class="eyebrow">FAQ</span>
-    <h2>Questions, answered</h2>
-    <div class="faq-list" style="text-align:left">
-      <details>
-        <summary>Is AURORA really free?</summary>
-        <p>Yes. There's no subscription and no card. If you choose to book through a link AURORA presents, we may earn a referral commission from the partner — it never changes the price you pay. With your consent, eligible watches may also be included in aggregated, privacy-protected demand reports; you can opt out and keep every core feature.</p>
-      </details>
-      <details>
-        <summary>Which cruise sources can I track?</summary>
-        <p>AURORA only tracks approved sources through policy-checked adapters — the app will tell you immediately whether a link is supported. The current beta runs on clearly labeled demo data while source partnerships expand; fixture prices are never presented as live, bookable fares.</p>
-      </details>
-      <details>
-        <summary>When can I download it?</summary>
-        <p>The iOS and Android apps are in beta now, with store launch coming. <a href="mailto:support@auroracruising.com?subject=Notify%20me%20when%20AURORA%20launches">Email us</a> and we'll notify you the moment AURORA is available in your store.</p>
-      </details>
-      <details>
-        <summary>How do alerts work?</summary>
-        <p>Alerts fire only when a validated, high-confidence observed price crosses your target. Every alert is recorded permanently in the app. Email can be enabled per watch, and push per device — both optional, both quiet about your prices on the lock screen.</p>
-      </details>
-      <details>
-        <summary>What happens to my data?</summary>
-        <p>Your Passport and watches stay yours. Individual data is never sold, analytics are strictly opt-in, and you can export or delete everything from inside the app. See the <a href="privacy.html">privacy policy</a> and <a href="account-deletion.html">account deletion</a> pages.</p>
-      </details>
-    </div>
-  </div>
-</section>
-
-<section class="final-cta">
-  <div class="container">
-    <span class="eyebrow">Coming soon</span>
-    <h2 style="font-size:clamp(28px,3.6vw,40px);letter-spacing:-0.02em;margin:12px 0 8px">Sail smarter from day one</h2>
-    <p class="section-lead" style="margin-inline:auto">Be first to know when AURORA reaches the App Store and Google Play.</p>
-    <div class="store-badges">
-      <span class="store-badge light" title="Coming soon to the App Store">
-        <svg><use href="#i-apple"/></svg>
-        <span><span class="sb-over">Coming soon</span><br><span class="sb-name">App Store</span></span>
-      </span>
-      <span class="store-badge light" title="Coming soon to Google Play">
-        <svg><use href="#i-play"/></svg>
-        <span><span class="sb-over">Coming soon</span><br><span class="sb-name">Google Play</span></span>
-      </span>
-    </div>
-    <a class="btn btn-primary" href="mailto:support@auroracruising.com?subject=Notify%20me%20when%20AURORA%20launches">Get notified at launch</a>
-    <p class="fine" style="margin-top:18px">One email when we launch. Nothing else.</p>
-  </div>
-</section>
-
-<footer>
-  <div class="container footer-inner">
-    <div class="footer-grid">
-      <div>
-        <div class="footer-brand"><img src="assets/icon.png" alt="">AURORA</div>
-        <p>A free, compliance-first cruise price watchdog and decision engine. Automated Rate Optimization and Real-time Alerts.</p>
+        <p class="label">FAQ</p>
+        <h2 id="faq-title">Before you sail</h2>
+        <p>More questions? <a href="mailto:support@auroracruising.com">Contact us</a></p>
       </div>
       <div>
-        <h4>Contact</h4>
-        <ul>
-          <li><a href="mailto:support@auroracruising.com">support@auroracruising.com</a></li>
-          <li><a href="mailto:legal@auroracruising.com">legal@auroracruising.com</a></li>
-        </ul>
+        <details>
+          <summary>When can I download AURORA? <svg aria-hidden="true"><use href="assets/icons.svg#plus"/></svg></summary>
+          <p>The app is in private beta. <a href="#launch" class="notify">Request a launch email</a> to hear when it’s available on the App Store or Google Play.</p>
+        </details>
+        <details>
+          <summary>Are the fares live? Can I book? <svg aria-hidden="true"><use href="assets/icons.svg#plus"/></svg></summary>
+          <p>No. The beta uses sample prices, itineraries and availability. You can compare examples, but you can’t book them through AURORA. Confirm the final fare and availability with the cruise line or your travel agent.</p>
+        </details>
+        <details>
+          <summary>How do Sailing Watches work? <svg aria-hidden="true"><use href="assets/icons.svg#plus"/></svg></summary>
+          <p>Confirm the ship, date, cabin, guests and starting total. Then set a target for that sailing. The beta lets you try a watch with sample data and review it in Activity. Demo watches don’t monitor live fares or send real price alerts.</p>
+          <p>Live tracking will be limited to supported sources that permit price checks.</p>
+        </details>
+        <details>
+          <summary>What’s included in the price? <svg aria-hidden="true"><use href="assets/icons.svg#plus"/></svg></summary>
+          <p>The examples show the total for the cabin and guests you selected, including required taxes and fees. Optional extras like drinks and Wi-Fi aren’t part of that total.</p>
+        </details>
+        <details>
+          <summary>Can I use AURORA on more than one device? <svg aria-hidden="true"><use href="assets/icons.svg#plus"/></svg></summary>
+          <p>Yes. Sign in with an email code on both devices to sync your Passport, trips and watches. Refresh cloud data in Account to see recent changes. Guest plans stay on the device until you choose to move them to your account.</p>
+        </details>
+        <details>
+          <summary>Is AURORA free? <svg aria-hidden="true"><use href="assets/icons.svg#plus"/></svg></summary>
+          <p>Yes. No payment card is required. If you book through a future partner link, AURORA may earn a commission. <a href="affiliate-disclosure.html">Read our affiliate disclosure</a>.</p>
+        </details>
+        <details>
+          <summary>What happens to my preferences? <svg aria-hidden="true"><use href="assets/icons.svg#plus"/></svg></summary>
+          <p>Your individual Passport, visited ports and price targets aren’t shared with cruise lines or booking partners. Analytics are optional. You can export your data or delete your account in the app. See our <a href="privacy.html">privacy policy</a> and <a href="account-deletion.html">deletion instructions</a>.</p>
+        </details>
       </div>
+    </section>
+    <section id="launch" aria-labelledby="launch-title">
+      <div class="wrap">
+        <h2 id="launch-title">Be first to hear when we launch.</h2>
+        <p>One email when AURORA is available for your phone.</p>
+        <a class="button mint notify" href="mailto:support@auroracruising.com?subject=Notify%20me%20when%20AURORA%20launches"><svg aria-hidden="true"><use href="assets/icons.svg#mail"/></svg> Notify me at launch</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="links">
+        <a class="brand" href="#top"><img src="assets/icon.png" width="34" height="34" alt="">AURORA</a>
+        <a href="mailto:support@auroracruising.com">Support</a>
+        <a href="mailto:legal@auroracruising.com">Legal contact</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="affiliate-disclosure.html">Affiliate disclosure</a>
+        <a href="account-deletion.html">Delete account</a>
+      </div>
+      <p>© 2026 AURORA. An independent service, not affiliated with or endorsed by any cruise line.</p>
+    </div>
+  </footer>
+  <dialog id="notice" aria-labelledby="notice-title">
+    <button type="button" class="icon close" aria-label="Close"><svg aria-hidden="true"><use href="assets/icons.svg#x"/></svg></button>
+    <h2 id="notice-title">Get a launch email</h2>
+    <p>Choose your phone, then send us the prepared email. We’ll reply once when the app is available.</p>
+    <fieldset>
+      <legend>Which platform?</legend>
       <div>
-        <h4>Legal</h4>
-        <ul>
-          <li><a href="privacy.html">Privacy Policy</a></li>
-          <li><a href="terms.html">Terms of Service</a></li>
-          <li><a href="affiliate-disclosure.html">Affiliate Disclosure</a></li>
-          <li><a href="account-deletion.html">Account Deletion</a></li>
-        </ul>
+        <label><input type="radio" name="platform" value="iOS">iPhone</label>
+        <label><input type="radio" name="platform" value="Android">Android</label>
+        <label><input type="radio" name="platform" value="either" checked>Either</label>
       </div>
+    </fieldset>
+    <a class="button compose" href="mailto:support@auroracruising.com"><svg aria-hidden="true"><use href="assets/icons.svg#mail"/></svg> Open email draft <svg aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"/></svg></a>
+    <div class="address">
+      <span>support@auroracruising.com</span>
+      <button class="icon copy" aria-label="Copy email address" title="Copy email address"><svg aria-hidden="true"><use href="assets/icons.svg#copy"/></svg></button>
     </div>
-    <div class="footer-legal">
-      <span>© 2026 AURORA. All rights reserved.</span>
-      <span>AURORA is an independent service and is not affiliated with or endorsed by any cruise line. App screens shown use demo data, not live fares.</span>
-    </div>
-  </div>
-</footer>
-
+    <p role="status"></p>
+  </dialog>
+  <dialog id="viewer" aria-label="iPhone screenshot">
+    <button type="button" class="icon close" aria-label="Close screenshot"><svg aria-hidden="true"><use href="assets/icons.svg#x"/></svg></button>
+    <img alt="">
+  </dialog>
 </body>
 </html>
